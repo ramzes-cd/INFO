@@ -1,7 +1,7 @@
 import random
 import sqlite3
 
-DB_FILE = "markov.sqlite3"
+DB_FILE = "markov.sqlite"
 MAX_PREFIX = 13
 ALPHABET = set("абвгдежзийклмнопрстуфхцчшщъыьэюя")
 ALLOWED = ALPHABET | {".", ",", " ", "!", "?"}
@@ -15,7 +15,7 @@ def normalize(text):
 class MarkGen:
     def __init__(self, db_file=DB_FILE):
         self.conn = sqlite3.connect(db_file)
-        self.cur = self.conn.cersor()
+        self.cur = self.conn.cursor()
 
     def get_next(self, context):
         for n in range(min(len(context), MAX_PREFIX), 0, -1):
@@ -31,7 +31,7 @@ class MarkGen:
                 return random.choices(chars, weights=weights, k=1)[0]
 
         self.cur.execute("SELECT next_ch, count FROM ngrams WHERE n = 0")
-        rows = self.cur.fetcall()
+        rows = self.cur.fetchall()
         chars = [r[0] for r in rows]
         weights = [r[1] for r in rows]
         return random.choices(chars, weights=weights, k=1)[0]
