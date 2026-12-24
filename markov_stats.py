@@ -13,6 +13,11 @@ ALPHABET = set("абвгдежзийклмнопрстуфхцчшщъыьэюя
 ALLOWED = ALPHABET | {".", ",", " ", "!", "?"}
 
 
+def normalize(text: str) -> str:
+    text = text.lower().replace("ё", "е")
+    return "".join(ch for ch in text if ch in ALLOWED)
+
+
 def count_chunk(data, max_prefix):
     stats = {n: Counter() for n in range(max_prefix + 1)}
     L = len(data)

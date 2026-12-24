@@ -3,3 +3,6 @@ venv
 env
 .env
 .git
+markov.sqlite3
+markov.sqlite3-journal
+full-text.txt
